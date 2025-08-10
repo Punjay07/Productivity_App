@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Tip Bot</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .bot {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            border: 4px solid #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .bot:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .bot:active {
+            transform: scale(0.95);
+        }
+
+        .tip-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            border-left: 5px solid #4CAF50;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+
+        .tip {
+            font-size: 1.1em;
+            color: #333;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .initial-message {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .bot-name {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .animate-tip {
+            animation: tipAppear 0.5s ease-in-out;
+        }
+
+        @keyframes tipAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .click-instruction {
+            margin-top: 15px;
+            color: #777;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Productivity Bot</h1>
+        <div class="bot-name">Meet your productivity assistant!</div>
+        
+        <div class="bot" id="productivityBot">
+            🤖
+        </div>
+        
+        <div class="tip-container" id="tipContainer">
+            <div class="initial-message">
+                Click on the bot above to get a random productivity tip!
+            </div>
+        </div>
+        
+        <div class="click-instruction">
+            Click the robot for wisdom! 🧠✨
+        </div>
+    </div>
+
+    <script>
+        const productivityTips = [
+            "Use the 2-minute rule: If a task takes less than 2 minutes, do it immediately instead of adding it to your to-do list.",
+            "Try the Pomodoro Technique: Work for 25 minutes, then take a 5-minute break. Repeat 4 times, then take a longer break.",
+            "Batch similar tasks together to minimize context switching and maximize focus.",
+            "Start your day with your most important task (MIT) while your energy is highest.",
+            "Use the 80/20 rule: Focus on the 20% of activities that produce 80% of your results.",
+            "Keep a 'done' list alongside your to-do list to track your accomplishments and boost motivation.",
+            "Eliminate distractions: Put your phone in another room or use website blockers during focused work time.",
+            "Prepare tomorrow's priorities today before you finish work to hit the ground running.",
+            "Use time blocking: Schedule specific time slots for different types of work in your calendar.",
+            "Practice saying 'no' to commitments that don't align with your priorities and goals.",
+            "Take regular breaks to maintain focus and prevent burnout throughout the day.",
+            "Keep your workspace clean and organized to reduce mental clutter and improve focus.",
+            "Use keyboard shortcuts to speed up repetitive computer tasks and save time.",
+            "Review and adjust your productivity systems regularly to ensure they're still working for you.",
+            "Set artificial deadlines before real ones to create urgency and avoid last-minute stress.",
+            "Use the 'two-day rule' for habits: never allow yourself to skip a habit two days in a row.",
+            "Automate recurring tasks wherever possible to free up mental energy for important work.",
+            "Take a 5-minute walk between meetings to reset your mind and improve focus.",
+            "Use templates for repetitive work like emails, reports, or presentations to save time.",
+            "Schedule your most challenging work during your natural energy peaks throughout the day."
+        ];
+
+        const bot = document.getElementById('productivityBot');
+        const tipContainer = document.getElementById('tipContainer');
+
+        bot.addEventListener('click', function() {
+            // Get random tip
+            const randomIndex = Math.floor(Math.random() * productivityTips.length);
+            const randomTip = productivityTips[randomIndex];
+            
+            // Add animation class
+            tipContainer.classList.add('animate-tip');
+            
+            // Update tip content
+            tipContainer.innerHTML = `<div class="tip">"${randomTip}"</div>`;
+            
+            // Remove animation class after animation completes
+            setTimeout(() => {
+                tipContainer.classList.remove('animate-tip');
+            }, 500);
+        });
+    </script>
+</body>
+</html>
